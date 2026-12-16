@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football League Manager</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#111e30;--panel2:#17283e;--line:#293d56;--text:#edf4fc;--muted:#9eb0c6;--green:#39d39a;--blue:#82b5ff;--gold:#f3cb76;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#1b3850 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:11px;cursor:pointer;transition:.15s}button:hover{border-color:var(--green);transform:translateY(-1px)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}button.primary{background:var(--green);color:#062217;border-color:var(--green);font-weight:800}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+header{height:auto;min-height:76px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:#0b1525;position:sticky;top:0;z-index:10}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--green)}.sub,.muted{color:var(--muted)}.sub{font-size:12px}.rolebox{display:flex;align-items:center;gap:9px}.pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:99px;background:#20374d;color:#c7e1fb;font-size:11px;font-weight:800}.pill.green{background:#123d32;color:#8bf0c5}.pill.gold{background:#40351f;color:#f5d58c}
+select,input{width:100%;padding:10px 11px;background:#0b1728;color:var(--text);border:1px solid var(--line);border-radius:10px}.rolebox select{width:auto;max-width:230px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 76px)}aside{padding:18px 13px;border-right:1px solid var(--line);background:#0c1727}.nav{display:grid;gap:6px;margin-top:12px}.nav button{text-align:left;background:transparent;border-color:transparent;color:var(--muted)}.nav button.active,.nav button:hover{background:var(--panel2);border-color:var(--line);color:var(--text)}.nav button[hidden]{display:none}
+main{width:100%;max-width:1320px;margin:0 auto;padding:26px}.page[hidden]{display:none!important}.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}h1{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 7px}h2{font-size:17px;margin:0 0 13px}h3{font-size:15px;margin:7px 0}.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:30px;font-weight:900;margin-top:4px}.label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.stack{display:grid;gap:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.teamrow,.playerrow{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.teamrow:last-child,.playerrow:last-child{border:0}.small{font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:8px}.notice{padding:12px;border:1px solid #66532c;background:#302819;color:#f3d48f;border-radius:11px;font-size:13px;margin-bottom:14px}
+.news-filters{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.news-filters button{padding:7px 11px;font-size:12px}.news-filters button.selected{border-color:var(--green);background:#143c32;color:#9af0ca}.news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.news-item{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0d1929}.news-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}.news-tag{color:var(--green);font-weight:800}.news-item p{margin:5px 0 0;color:var(--muted);font-size:13px}.news-note{font-size:11px;color:var(--muted);margin:13px 0 0}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{font-size:11px;color:var(--muted);text-transform:uppercase}.pitch{background:repeating-linear-gradient(0deg,#14543f 0 45px,#176147 45px 90px);border:3px solid #d5e8dc;border-radius:13px;min-height:320px;padding:15px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;position:relative;overflow:hidden}.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #d5e8dc88}.slot{z-index:1;align-self:center;justify-self:center;text-align:center;background:#0b2031e8;border:1px solid #b9d6f5;border-radius:8px;padding:6px;font-size:10px}.slot b{display:block;color:white}.timeline{max-height:300px;overflow:auto}.event{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:13px}.minute{color:var(--gold);font-weight:900;min-width:34px}.field-label{display:grid;gap:5px;font-size:13px;color:var(--muted)}.checkline{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}.checkline input{width:auto}
+.toast{position:fixed;right:18px;bottom:18px;max-width:min(360px,calc(100vw - 36px));padding:12px 15px;border:1px solid var(--green);background:#102b26;color:#d9ffed;border-radius:12px;box-shadow:0 12px 35px #0008;z-index:30}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}.nav{display:flex;overflow-x:auto;margin:8px 0 0}.nav button{white-space:nowrap;padding:8px 10px}main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{padding:12px;align-items:flex-start;flex-direction:column}.rolebox{width:100%;justify-content:space-between}.rolebox select{max-width:65%}main{padding:14px}.grid,.grid.two,.news-list{grid-template-columns:1fr}.topline{flex-direction:column}.pitch{min-height:270px;padding:8px}.slot{font-size:9px;padding:4px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">⚽ FOOTBALL <span>LEAGUE MANAGER</span></div><div class="sub">La tua lega calcistica · prototipo locale</div></div>
+  <div class="rolebox"><span id="roleBadge" class="pill green">Amministratore</span><label class="small" for="roleSelect">Modalità demo</label><select id="roleSelect"><option value="admin">Amministratore</option><option value="coach">Allenatore</option></select></div>
+</header>
+<div class="layout">
+<aside><div class="sub">MENU PRINCIPALE</div><nav class="nav" id="nav">
+<button data-page="home" class="active">⌂ Panoramica</button>
+<button data-page="league">▤ Campionato</button>
+<button data-page="team">♟ La mia squadra</button>
+<button data-page="tactics">⚙ Tattiche</button>
+<button data-page="match">◉ Partita live</button>
+<button data-page="admin" class="admin-only">◆ Amministrazione</button>
+</nav><div style="margin-top:25px" class="sub">STAGIONE DEMO 2026/27<br><span style="color:var(--green)">● Sistema locale</span></div></aside>
+<main>
+<section class="page" id="page-home">
+<div class="topline"><div><h1>Benvenuto nel tuo campionato</h1><p class="muted">Gestisci la tua squadra e segui tutte le attività della lega.</p></div><span class="pill">Stagione 2026/27</span></div>
+<div class="card" style="margin-bottom:14px">
+<div class="row"><div><h2 style="margin-bottom:2px">📰 Notizie del giorno</h2><p class="small muted">Mercato, infermeria, partite e vita della lega.</p></div><button id="publishNews" class="primary admin-only">Crea notizia</button></div>
+<div class="news-filters" id="newsFilters"><button data-filter="Tutte" class="selected">Tutte</button><button data-filter="Mercato">Mercato</button><button data-filter="Infermeria">Infermeria</button><button data-filter="Partite">Partite</button><button data-filter="Community">Community</button></div>
+<div id="newsList" class="news-list"></div><p class="news-note">Privacy: le notizie non mostrano contenuti o dettagli delle chat private. In questa demo non esiste ancora un sistema di chat online.</p>
+</div>
+<div class="grid"><div class="card"><div class="label">Squadre</div><div class="metric" id="teamCount">4</div><p class="muted small">Nel campionato demo</p></div><div class="card"><div class="label">Allenatori assegnati</div><div class="metric" id="coachCount">0</div><p class="muted small">Accesso su invito (demo)</p></div><div class="card"><div class="label">Prossima giornata</div><div class="metric">01</div><p class="muted small">Simulazione disponibile</p></div></div>
+<div class="grid two" style="margin-top:14px"><div class="card"><h2>Classifica</h2><div id="homeStandings"></div></div><div class="card"><h2>Prossime partite</h2><div class="teamrow"><span>Milano FC – Torino United</span><span class="pill">20:45</span></div><div class="teamrow"><span>Roma Capitale – Napoli Blu</span><span class="pill">20:45</span></div><p class="small muted">Incontri dimostrativi.</p><button class="primary" data-go="match">Apri partita live</button></div></div>
+</section>
+<section class="page" id="page-league" hidden><div class="topline"><div><h1>Campionato</h1><p class="muted">Classifica e squadre partecipanti.</p></div></div><div class="card"><div id="standings"></div></div><div class="card" style="margin-top:14px"><h2>Squadre partecipanti</h2><div id="teamsList"></div></div></section>
+<section class="page" id="page-team" hidden><div class="topline"><div><h1>La mia squadra</h1><p id="teamSubtitle" class="muted">Rosa assegnata dall'amministratore.</p></div><span class="pill green">Rosa protetta</span></div><div class="notice">In questa demo puoi consultare la rosa. Le modifiche ai giocatori sono riservate all'amministratore.</div><div class="grid two"><div class="card"><h2>Rosa disponibile</h2><div id="roster"></div></div><div class="card"><h2>Modulo attuale</h2><div class="pitch" id="teamPitch"></div><p class="small muted">Rappresentazione schematica della formazione.</p></div></div></section>
+<section class="page" id="page-tactics" hidden><div class="topline"><div><h1>Centro tattico</h1><p class="muted">Imposta il piano gara della tua squadra.</p></div><button class="primary" id="saveTactics">Salva tattiche</button></div><div class="grid two"><div class="card stack"><label class="field-label">Modulo<select id="formation"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>3-5-2</option></select></label><label class="field-label">Approccio<select id="mentality"><option>Equilibrato</option><option>Offensivo</option><option>Difensivo</option><option>Contropiede</option></select></label><label class="field-label">Pressing<select id="pressing"><option>Medio</option><option>Alto</option><option>Basso</option></select></label><label class="field-label">Linea difensiva<select id="line"><option>Media</option><option>Alta</option><option>Bassa</option></select></label><label class="field-label">Ritmo<select id="tempo"><option>Normale</option><option>Alto</option><option>Basso</option></select></label></div><div class="card stack"><h2>Istruzioni squadra</h2><label class="checkline"><input type="checkbox" id="wide"> Gioca largo</label><label class="checkline"><input type="checkbox" id="counter"> Cerca il contropiede</label><label class="checkline"><input type="checkbox" id="short"> Passaggi corti</label><p class="small muted" id="tacticStatus">Nessuna modifica salvata.</p></div></div></section>
+<section class="page" id="page-match" hidden><div class="topline"><div><h1>Partita live</h1><p class="muted">Simulazione dimostrativa della partita.</p></div><button class="primary" id="startMatch">▶ Avvia simulazione</button></div><div class="card"><div class="row"><div><div class="sub">CASA</div><h2>Milano FC</h2></div><div style="text-align:center"><div class="metric" id="score">0 – 0</div><span class="pill gold" id="minuteLabel">PRONTA</span></div><div style="text-align:right"><div class="sub">TRASFERTA</div><h2>Torino United</h2></div></div><div class="grid" style="margin-top:15px"><div><div class="label">Possesso</div><b id="poss">50% – 50%</b></div><div><div class="label">Tiri</div><b id="shots">0 – 0</b></div><div><div class="label">xG stimati</div><b id="xg">0.00 – 0.00</b></div></div></div><div class="grid two" style="margin-top:14px"><div class="card"><h2>Campo tattico</h2><div class="pitch" id="livePitch"><div class="slot"><b>ATT</b>Milano</div><div class="slot"><b>CC</b>Milano</div><div class="slot"><b>DC</b>Milano</div><div class="slot"><b>DC</b>Torino</div><div class="slot"><b>CC</b>Torino</div><div class="slot"><b>ATT</b>Torino</div></div></div><div class="card"><h2>Cronaca della partita</h2><div class="timeline" id="timeline"><p class="muted">La partita non è ancora iniziata.</p></div></div></div></section>
+<section class="page" id="page-admin" hidden><div class="topline"><div><h1>Amministrazione</h1><p class="muted">Strumenti dimostrativi riservati all'amministratore.</p></div><span class="pill gold">Admin</span></div><div class="notice">Questa demo non ha account reali né permessi protetti da server. Non condividere dati personali o credenziali.</div><div class="grid two"><div class="card stack"><h2>Invita un allenatore</h2><label class="field-label">Nome allenatore<input id="inviteName" placeholder="Es. Marco Rossi"></label><label class="field-label">Email dimostrativa<input id="inviteEmail" type="email" placeholder="allenatore@email.it"></label><label class="field-label">Squadra da assegnare<select id="inviteTeam"></select></label><button class="primary" id="createInvite">Genera invito demo</button><div id="inviteResult" class="small muted" aria-live="polite"></div></div><div class="card stack"><h2>Regole della lega</h2><div class="row"><span>Rose</span><b>Gestite dall'admin</b></div><div class="row"><span>Accesso allenatori</span><b>Su invito</b></div><div class="row"><span>Mercato</span><b>Non ancora attivo</b></div><div class="row"><span>Partite</span><b>Simulazione demo</b></div></div></div><div class="card" style="margin-top:14px"><h2>Gestione rose</h2><p class="small muted">Riepilogo delle rose dimostrative.</p><div id="adminRoster"></div></div></section>
+</main></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const teams=[
+{name:"Milano FC",coach:"Da assegnare",pts:0,gd:0,players:[["L. Bianchi","POR",78],["A. Riva","DC",80],["M. Conti","DC",76],["S. Greco","TD",74],["F. Neri","TS",75],["D. Sala","CDC",79],["P. Moretti","CC",82],["G. Villa","CC",77],["E. Costa","AD",83],["N. Romano","ATT",85],["T. Galli","AS",80]]},
+{name:"Torino United",coach:"Da assegnare",pts:0,gd:0,players:[["M. Ferri","POR",77],["R. Leone","DC",81],["C. Ricci","DC",78],["A. Marchetti","TD",75],["V. Serra","TS",76],["L. Fontana","CDC",80],["I. Gatti","CC",78],["B. Rizzo","CC",79],["D. Pini","AD",81],["S. De Luca","ATT",82],["F. Bruno","AS",79]]},
+{name:"Roma Capitale",coach:"Da assegnare",pts:0,gd:0,players:[["A. Mancini","POR",79],["F. Esposito","DC",82],["G. Caruso","DC",79],["M. Pellegrini","TD",76],["L. Barbieri","TS",77],["C. Marino","CDC",81],["R. Lombardi","CC",83],["A. Gallo","CC",78],["S. Ricci","AD",82],["P. De Santis","ATT",84],["M. Fiore","AS",81]]},
+{name:"Napoli Blu",coach:"Da assegnare",pts:0,gd:0,players:[["D. Romano","POR",78],["E. Vitale","DC",80],["T. Giordano","DC",77],["N. Russo","TD",75],["A. Amato","TS",76],["F. Longo","CDC",79],["M. D'Angelo","CC",82],["G. Rinaldi","CC",80],["L. Testa","AD",84],["A. Parisi","ATT",83],["C. Bellini","AS",82]]}
+];
+let role="admin",assigned=0,activeNewsFilter="Tutte",running=false,matchTimer=null,minute=0,score=[0,0],shots=[0,0],xg=[0,0],events=[];
+const news=[
+{category:"Mercato",title:"La lega si prepara alla prossima finestra",body:"I club stanno pianificando come rinforzare le proprie rose. Le trattative restano private fino agli annunci ufficiali.",date:"Oggi"},
+{category:"Infermeria",title:"Aggiornamento sulle condizioni",body:"Gli staff monitorano la condizione dei calciatori in vista dei prossimi impegni.",date:"Oggi"},
+{category:"Partite",title:"La prossima giornata si avvicina",body:"Gli allenatori preparano le formazioni per il prossimo turno di campionato.",date:"Oggi"},
+{category:"Community",title:"La lega è in movimento",body:"La community è attiva tra preparazione delle partite e pianificazione della stagione.",date:"Oggi"}
+];
+function toast(message){const el=$("toast");el.textContent=message;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,2600)}
+function showPage(page){
+ if(page==="admin"&&role!=="admin"){toast("Questa sezione è riservata all'amministratore.");page="home"}
+ document.querySelectorAll(".page").forEach(s=>s.hidden=true);
+ const target=$("page-"+page);if(!target){toast("Pagina non disponibile.");return}
+ target.hidden=false;
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderRole(){
+ const admin=role==="admin";$("roleBadge").textContent=admin?"Amministratore":"Allenatore";
+ document.querySelectorAll(".admin-only").forEach(el=>el.hidden=!admin);
+ if(!admin&&$("page-admin").hidden===false)showPage("home");
+ $("teamSubtitle").textContent="Squadra assegnata: "+teams[assigned].name+" · Rosa gestita dall'amministratore.";
+ renderAll();renderNews();
+}
+function renderStandings(target){
+ const sorted=[...teams].sort((a,b)=>b.pts-a.pts||b.gd-a.gd);
+ $(target).innerHTML='<table class="table"><thead><tr><th>#</th><th>Squadra</th><th>PT</th><th>DG</th></tr></thead><tbody>'+sorted.map((t,i)=>`<tr><td>${i+1}</td><td>${t.name}</td><td>${t.pts}</td><td>${t.gd>0?"+":""}${t.gd}</td></tr>`).join("")+'</tbody></table>';
+}
+function renderAll(){
+ renderStandings("standings");renderStandings("homeStandings");
+ $("teamCount").textContent=teams.length;$("coachCount").textContent=teams.filter(t=>t.coach!=="Da assegnare").length;
+ $("teamsList").innerHTML=teams.map(t=>`<div class="teamrow"><b>${t.name}</b><span class="muted small">Allenatore: ${t.coach}</span></div>`).join("");
+ $("roster").innerHTML=teams[assigned].players.map(p=>`<div class="playerrow"><span><b>${p[0]}</b><br><span class="muted small">${p[1]}</span></span><b>${p[2]}</b></div>`).join("");
+ $("adminRoster").innerHTML=teams.map(t=>`<div class="teamrow"><b>${t.name}</b><span>${t.players.length} giocatori</span><span class="pill">Rosa demo</span></div>`).join("");
+ $("inviteTeam").innerHTML=teams.map(t=>`<option>${t.name}</option>`).join("");
+ renderPitch();
+}
+function renderPitch(){
+ const players=teams[assigned].players;
+ $("teamPitch").innerHTML=[0,1,2,3,4,5,6,7,8].map(i=>{const p=players[i];return `<div class="slot"><b>${p[1]}</b>${p[0]}</div>`}).join("");
+}
+function renderNews(){
+ const visible=news.filter(n=>activeNewsFilter==="Tutte"||n.category===activeNewsFilter);
+ $("newsList").innerHTML=visible.map(n=>`<article class="news-item"><div class="news-meta"><span class="news-tag">${n.category}</span><span>${n.date}</span></div><h3>${n.title}</h3><p>${n.body}</p></article>`).join("")||'<p class="muted">Nessuna notizia in questa categoria.</p>';
+}
+function publishNews(){
+ if(role!=="admin"){toast("Solo l'amministratore può pubblicare notizie.");return}
+ const options=[
+ {category:"Community",title:"Attività in aumento nella lega",body:"Gli allenatori stanno preparando le prossime mosse. Le conversazioni private restano riservate."},
+ {category:"Mercato",title:"Si avvicina la finestra di mercato",body:"I club valutano le strategie per la prossima sessione. I dettagli delle trattative restano riservati."},
+ {category:"Partite",title:"Settimana di preparazione",body:"Le squadre lavorano in vista dei prossimi incontri."}
+ ];
+ const item=options[Math.floor(Math.random()*options.length)];news.unshift({...item,date:"Adesso"});activeNewsFilter="Tutte";
+ document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.filter==="Tutte"));
+ renderNews();toast("Notizia generica pubblicata.");
+}
+function saveTactics(){
+ const data={formation:$("formation").value,mentality:$("mentality").value,pressing:$("pressing").value,line:$("line").value,tempo:$("tempo").value,wide:$("wide").checked,counter:$("counter").checked,short:$("short").checked};
+ try{localStorage.setItem("flm_tactics",JSON.stringify(data));$("tacticStatus").textContent=`Salvato: ${data.formation} · ${data.mentality} · pressing ${data.pressing}`;toast("Tattiche salvate su questo dispositivo.");}
+ catch(e){$("tacticStatus").textContent="Impossibile salvare in questo browser.";toast("Salvataggio non disponibile nel browser.");}
+}
+function loadTactics(){
+ try{const d=JSON.parse(localStorage.getItem("flm_tactics")||"null");if(!d)return;
+ ["formation","mentality","pressing","line","tempo"].forEach(k=>{if(d[k])$(k).value=d[k]});
+ ["wide","counter","short"].forEach(k=>$(k).checked=!!d[k]);
+ $("tacticStatus").textContent="Ultime tattiche salvate caricate.";
+ }catch(e){console.warn("Preferenze tattiche non leggibili",e)}
+}
+function createInvite(){
+ if(role!=="admin")return;
+ const name=$("inviteName").value.trim(),email=$("inviteEmail").value.trim(),teamName=$("inviteTeam").value;
+ if(!name||!email||!email.includes("@")){$("inviteResult").textContent="Inserisci un nome e un indirizzo email valido.";return}
+ const team=teams.find(t=>t.name===teamName);if(!team)return;
+ team.coach=name;const code="FLM-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ $("inviteResult").textContent=`Invito dimostrativo creato per ${name} (${teamName}). Codice: ${code}. Nessuna email è stata inviata.`;
+ renderAll();toast("Invito demo creato.");
+}
+const samples=[
+["Milano FC costruisce da dietro e mantiene il possesso.",0],["Torino United recupera palla a centrocampo.",1],["Buona combinazione sulla fascia: cross respinto.",0],["Conclusione dal limite: il portiere blocca.",1],["Grande occasione con un tiro di prima!",0],["Ripartenza veloce, ma il passaggio è impreciso.",1],["Calcio d'angolo per Milano FC.",0],["Torino trova spazio tra le linee e calcia.",1]
+];
+function addEvent(m,txt){events.unshift({m,txt});$("timeline").innerHTML=events.map(e=>`<div class="event"><span class="minute">${e.m}'</span><span>${e.txt}</span></div>`).join("")}
+function resetMatch(){running=false;if(matchTimer)clearInterval(matchTimer);matchTimer=null;$("startMatch").disabled=false;$("minuteLabel").textContent="PRONTA";$("score").textContent="0 – 0";$("shots").textContent="0 – 0";$("xg").textContent="0.00 – 0.00";$("poss").textContent="50% – 50%";$("timeline").innerHTML='<p class="muted">La partita non è ancora iniziata.</p>'}
+function startMatch(){
+ if(running)return;running=true;minute=0;score=[0,0];shots=[0,0];xg=[0,0];events=[];
+ $("timeline").innerHTML="";$("startMatch").disabled=true;$("minuteLabel").textContent="LIVE";$("score").textContent="0 – 0";addEvent(0,"Fischio d'inizio! La partita è cominciata.");
+ matchTimer=setInterval(()=>{
+  minute=Math.min(90,minute+Math.floor(Math.random()*4)+2);
+  const [txt,side]=samples[Math.floor(Math.random()*samples.length)];
+  if(Math.random()<.48){shots[side]++;xg[side]+=Math.random()*.32;if(Math.random()<.13){score[side]++;addEvent(minute,"⚽ GOL! "+(side===0?"Milano FC":"Torino United")+". "+txt)}else addEvent(minute,txt)}else addEvent(minute,txt);
+  $("score").textContent=score[0]+" – "+score[1];$("minuteLabel").textContent=minute+"'";$("shots").textContent=shots[0]+" – "+shots[1];$("xg").textContent=xg[0].toFixed(2)+" – "+xg[1].toFixed(2);
+  const possession=Math.floor(43+Math.random()*15);$("poss").textContent=possession+"% – "+(100-possession)+"%";
+  if(minute>=90){clearInterval(matchTimer);matchTimer=null;running=false;$("startMatch").disabled=false;$("minuteLabel").textContent="FINALE";addEvent(90,"Fischio finale. Simulazione completata.");}
+ },650);
+}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)showPage(b.dataset.page)});
+$("roleSelect").addEventListener("change",e=>{role=e.target.value;renderRole();if(role==="coach")showPage("home")});
+$("newsFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;activeNewsFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("selected",x===b));renderNews()});
+$("publishNews").addEventListener("click",publishNews);$("saveTactics").addEventListener("click",saveTactics);$("createInvite").addEventListener("click",createInvite);$("startMatch").addEventListener("click",startMatch);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showPage(b.dataset.go)});
+renderAll();renderNews();loadTactics();
+</script>
+</body>
+</html>
