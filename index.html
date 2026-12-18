@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Football League Manager</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--line:#29364b;--text:#f4f7fb;--muted:#aab7ca;--green:#42d392;--red:#ff7777}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#0b1220,#111d2d);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{width:min(1000px,100%);margin:auto;padding:28px 16px 60px}.top{display:flex;align-items:center;gap:14px;margin:12px 0 28px}
+    .ball{font-size:34px}.brand{font-weight:850;font-size:clamp(22px,5vw,32px);letter-spacing:-.7px}.sub{color:var(--muted);font-size:14px;margin-top:3px}
+    .panel{background:rgba(21,31,48,.96);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 34px #0003}
+    h2{margin:0 0 14px;font-size:20px} h3{margin:0 0 8px;font-size:17px} p{color:var(--muted);line-height:1.55}
+    label{display:block;color:var(--muted);font-size:14px;margin:14px 0 6px}
+    input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#0d1726;color:var(--text);font:inherit}
+    button{border:0;border-radius:11px;padding:12px 15px;background:var(--green);color:#082116;font-weight:800;font:inherit;cursor:pointer}
+    button.secondary{background:#29364b;color:var(--text)} button:disabled{opacity:.55;cursor:wait}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}
+    .status{padding:12px 14px;border-radius:10px;background:#0d1726;border:1px solid var(--line);margin-top:14px;color:var(--muted);white-space:pre-wrap}
+    .status.error{border-color:#713b45;color:#ffc1c1}.status.ok{border-color:#276449;color:#a9f2cc}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{padding:16px;border:1px solid var(--line);border-radius:13px;background:#101a29}
+    .stat strong{display:block;font-size:23px;margin-top:5px}.muted{color:var(--muted);font-size:13px}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:14px}
+    .team-button{width:100%;min-height:54px;background:#101a29;border:1px solid var(--line);color:var(--text);font-weight:750;text-align:left}
+    .team-button.active{border-color:var(--green);background:#173128}
+    .roster-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .player-list{display:grid;gap:8px;margin-top:14px}
+    .player{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 13px;background:#101a29;border:1px solid var(--line);border-radius:10px}
+    .player-name{font-weight:650;overflow-wrap:anywhere}.pill{font-size:12px;color:#cbd6e6;background:#29364b;padding:5px 8px;border-radius:20px;white-space:nowrap}
+    .overall{font-weight:850;color:var(--green);min-width:30px;text-align:right}
+    footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+    @media(max-width:480px){.panel{padding:17px}.player{gap:7px;padding:10px}.pill{font-size:11px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="ball">⚽</div>
+      <div><div class="brand">FOOTBALL LEAGUE MANAGER</div><div class="sub">La tua community calcistica manageriale</div></div>
+    </header>
+
+    <section class="panel" id="setupNotice">
+      <h2>Configurazione necessaria</h2>
+      <p>Questa versione usa Supabase per l'accesso e per leggere squadre e rose. Non inserire mai una Secret key o una password nel codice del sito.</p>
+      <p class="muted">Gli allenatori devono essere creati/invitati dall'amministratore. La registrazione pubblica non è prevista in questa pagina.</p>
+    </section>
+
+    <section class="panel" id="loginPanel">
+      <h2>Accedi</h2>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="La tua email">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="La tua password">
+        <div class="actions"><button id="loginButton" type="submit">Accedi</button></div>
+      </form>
+      <div id="loginStatus" class="status" role="status">Inserisci le credenziali del tuo account.</div>
+    </section>
+
+    <section class="panel hidden" id="dashboard">
+      <h2 id="welcome">Area personale</h2>
+      <p id="roleText"></p>
+      <div class="grid">
+        <div class="stat"><span class="muted">Squadre nel database</span><strong id="teamsCount">—</strong></div>
+        <div class="stat"><span class="muted">Giocatori nel database</span><strong id="playersCount">—</strong></div>
+        <div class="stat"><span class="muted">Ruolo account</span><strong id="roleValue">—</strong></div>
+      </div>
+      <div class="status" id="dataStatus">Caricamento dei dati…</div>
+      <div class="actions"><button class="secondary" id="logoutButton" type="button">Esci</button></div>
+    </section>
+
+    <section class="panel hidden" id="teamsPanel">
+      <h2 id="teamsHeading">Gestione rose</h2>
+      <p id="teamsDescription">Seleziona una squadra per visualizzare i suoi giocatori.</p>
+      <div id="teamsList" class="team-grid"></div>
+      <div id="rosterPanel" class="hidden" style="margin-top:24px">
+        <div class="roster-head">
+          <div><h3 id="rosterTitle">Rosa</h3><div class="muted" id="rosterCount"></div></div>
+          <button type="button" class="secondary hidden" id="backTeamsButton">Tutte le squadre</button>
+        </div>
+        <div id="rosterStatus" class="status">Seleziona una squadra.</div>
+        <div id="playersList" class="player-list"></div>
+      </div>
+    </section>
+
+    <footer>Football League Manager · Accesso protetto tramite Supabase</footer>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://hnoanptidhlrwxgzsaie.supabase.co';
+    // Mantieni qui la Publishable key già configurata nel tuo file originale.
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pzBGiI2k0trIwG9JA8JUaw_TnvXhehX';
+
+    const $ = (id) => document.getElementById(id);
+    const setupNotice = $('setupNotice');
+    const loginPanel = $('loginPanel');
+    const dashboard = $('dashboard');
+    const loginStatus = $('loginStatus');
+    let supabase = null;
+    let currentRole = null;
+    let currentProfile = null;
+    let teamsCache = [];
+
+    function showStatus(el, message, type='') {
+      el.textContent = message;
+      el.className = 'status' + (type ? ' ' + type : '');
+    }
+
+    const configured = SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('INSERISCI_') &&
+      SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+
+    if (!configured) {
+      showStatus(loginStatus, 'Inserisci nel codice la tua Publishable key Supabase al posto di CHIAVE_NASCOSTA.', 'error');
+    } else {
+      setupNotice.classList.add('hidden');
+      supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      restoreSession();
+    }
+
+    $('loginForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!supabase) return;
+      const button = $('loginButton');
+      button.disabled = true;
+      showStatus(loginStatus, 'Accesso in corso…');
+      const { error } = await supabase.auth.signInWithPassword({
+        email: $('email').value.trim(),
+        password: $('password').value
+      });
+      button.disabled = false;
+      if (error) {
+        showStatus(loginStatus, 'Accesso non riuscito: ' + error.message, 'error');
+        return;
+      }
+      $('password').value = '';
+      await loadDashboard();
+    });
+
+    $('logoutButton').addEventListener('click', async () => {
+      if (!supabase) return;
+      const { error } = await supabase.auth.signOut();
+      if (error) showStatus($('dataStatus'), error.message, 'error');
+      dashboard.classList.add('hidden');
+      $('teamsPanel').classList.add('hidden');
+      loginPanel.classList.remove('hidden');
+      showStatus(loginStatus, 'Sei uscito dal tuo account.', 'ok');
+    });
+
+    $('backTeamsButton').addEventListener('click', () => {
+      $('rosterPanel').classList.add('hidden');
+      $('teamsList').classList.remove('hidden');
+    });
+
+    async function restoreSession() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) await loadDashboard();
+    }
+
+    async function loadDashboard() {
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) {
+        showStatus(loginStatus, 'Sessione non valida. Accedi di nuovo.', 'error');
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles').select('display_name, role, team_id').eq('id', user.id).single();
+
+      if (profileError || !profile) {
+        showStatus(loginStatus, 'Account autenticato, ma non è stato possibile leggere il profilo. Controlla le policy RLS della tabella profiles.', 'error');
+        return;
+      }
+
+      currentRole = profile.role;
+      currentProfile = profile;
+      loginPanel.classList.add('hidden');
+      setupNotice.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      $('welcome').textContent = 'Benvenuto' + (profile.display_name ? ', ' + profile.display_name : '') + '!';
+      $('roleText').textContent = profile.role === 'admin'
+        ? 'Sei entrato nell’area amministratore.'
+        : 'Sei entrato nell’area allenatore.';
+      $('roleValue').textContent = profile.role === 'admin' ? 'ADMIN' : 'ALLENATORE';
+
+      const [teamsResult, playersResult] = await Promise.all([
+        supabase.from('teams').select('id', { count: 'exact', head: true }),
+        supabase.from('players').select('id', { count: 'exact', head: true })
+      ]);
+
+      $('teamsCount').textContent = teamsResult.error ? '—' : String(teamsResult.count ?? 0);
+      $('playersCount').textContent = playersResult.error ? '—' : String(playersResult.count ?? 0);
+
+      const errors = [teamsResult.error, playersResult.error].filter(Boolean).map(e => e.message);
+      showStatus($('dataStatus'),
+        errors.length ? 'Login riuscito. Alcuni dati non sono leggibili: ' + errors.join(' · ')
+                      : 'Login riuscito. Connessione al database attiva.',
+        errors.length ? 'error' : 'ok');
+
+      await loadTeams();
+    }
+
+    async function loadTeams() {
+      const panel = $('teamsPanel');
+      panel.classList.remove('hidden');
+      $('teamsList').replaceChildren();
+      $('playersList').replaceChildren();
+      $('rosterPanel').classList.add('hidden');
+
+      let query = supabase.from('teams').select('id, name').order('name');
+      if (currentRole !== 'admin') {
+        if (!currentProfile?.team_id) {
+          $('teamsHeading').textContent = 'La tua squadra';
+          $('teamsDescription').textContent = 'Il tuo profilo allenatore non è ancora associato a una squadra. Chiedi all’amministratore di assegnartene una.';
+          showStatus($('dataStatus'), 'Accesso allenatore attivo, ma manca l’assegnazione della squadra nel profilo.', 'error');
+          return;
+        }
+        query = query.eq('id', currentProfile.team_id);
+        $('teamsHeading').textContent = 'La tua rosa';
+        $('teamsDescription').textContent = 'Qui puoi consultare i giocatori della squadra assegnata al tuo account.';
+      } else {
+        $('teamsHeading').textContent = 'Gestione rose';
+        $('teamsDescription').textContent = 'Seleziona una delle 20 squadre per visualizzare la rosa completa.';
+      }
+
+      const { data: teams, error } = await query;
+      if (error) {
+        showStatus($('dataStatus'), 'Errore nel caricamento delle squadre: ' + error.message, 'error');
+        return;
+      }
+      teamsCache = teams || [];
+      if (!teamsCache.length) {
+        showStatus($('dataStatus'), 'Non risultano squadre visibili per questo account.', 'error');
+        return;
+      }
+
+      teamsCache.forEach(team => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'team-button';
+        button.textContent = team.name;
+        button.addEventListener('click', () => loadRoster(team));
+        $('teamsList').appendChild(button);
+      });
+
+      if (currentRole !== 'admin' && teamsCache.length === 1) {
+        await loadRoster(teamsCache[0]);
+      }
+    }
+
+    async function loadRoster(team) {
+      $('rosterPanel').classList.remove('hidden');
+      $('teamsList').classList.add('hidden');
+      $('backTeamsButton').classList.toggle('hidden', currentRole !== 'admin');
+      $('rosterTitle').textContent = team.name;
+      $('rosterCount').textContent = 'Caricamento giocatori…';
+      $('playersList').replaceChildren();
+      showStatus($('rosterStatus'), 'Caricamento rosa…');
+
+      const { data: players, error } = await supabase
+        .from('players')
+        .select('id, name, position, overall')
+        .eq('team_id', team.id)
+        .order('overall', { ascending: false })
+        .order('name', { ascending: true });
+
+      if (error) {
+        $('rosterCount').textContent = '';
+        showStatus($('rosterStatus'), 'Errore nel caricamento della rosa: ' + error.message, 'error');
+        return;
+      }
+
+      const list = players || [];
+      $('rosterCount').textContent = list.length + ' giocatori';
+      if (!list.length) {
+        showStatus($('rosterStatus'), 'Questa squadra non ha ancora giocatori visibili.', 'error');
+        return;
+      }
+
+      const fragments = document.createDocumentFragment();
+      list.forEach(player => {
+        const row = document.createElement('div');
+        row.className = 'player';
+        const name = document.createElement('span');
+        name.className = 'player-name';
+        name.textContent = player.name;
+        const position = document.createElement('span');
+        position.className = 'pill';
+        position.textContent = player.position;
+        const overall = document.createElement('span');
+        overall.className = 'overall';
+        overall.textContent = player.overall;
+        row.append(name, position, overall);
+        fragments.appendChild(row);
+      });
+      $('playersList').appendChild(fragments);
+      showStatus($('rosterStatus'), 'Rosa caricata correttamente dal database.', 'ok');
+    }
+  </script>
+</body>
+</html>
