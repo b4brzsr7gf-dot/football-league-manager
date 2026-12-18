@@ -1,171 +1,171 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Football League Manager</title>
-<style>
-:root{color-scheme:dark;--bg:#0a1220;--panel:#111e30;--panel2:#17283e;--line:#293d56;--text:#edf4fc;--muted:#9eb0c6;--green:#39d39a;--blue:#82b5ff;--gold:#f3cb76;--red:#ff8585}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#1b3850 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
-button,input,select{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:11px;cursor:pointer;transition:.15s}button:hover{border-color:var(--green);transform:translateY(-1px)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}button.primary{background:var(--green);color:#062217;border-color:var(--green);font-weight:800}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-header{height:auto;min-height:76px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:#0b1525;position:sticky;top:0;z-index:10}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--green)}.sub,.muted{color:var(--muted)}.sub{font-size:12px}.rolebox{display:flex;align-items:center;gap:9px}.pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:99px;background:#20374d;color:#c7e1fb;font-size:11px;font-weight:800}.pill.green{background:#123d32;color:#8bf0c5}.pill.gold{background:#40351f;color:#f5d58c}
-select,input{width:100%;padding:10px 11px;background:#0b1728;color:var(--text);border:1px solid var(--line);border-radius:10px}.rolebox select{width:auto;max-width:230px}
-.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 76px)}aside{padding:18px 13px;border-right:1px solid var(--line);background:#0c1727}.nav{display:grid;gap:6px;margin-top:12px}.nav button{text-align:left;background:transparent;border-color:transparent;color:var(--muted)}.nav button.active,.nav button:hover{background:var(--panel2);border-color:var(--line);color:var(--text)}.nav button[hidden]{display:none}
-main{width:100%;max-width:1320px;margin:0 auto;padding:26px}.page[hidden]{display:none!important}.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}h1{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 7px}h2{font-size:17px;margin:0 0 13px}h3{font-size:15px;margin:7px 0}.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:30px;font-weight:900;margin-top:4px}.label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.stack{display:grid;gap:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.teamrow,.playerrow{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.teamrow:last-child,.playerrow:last-child{border:0}.small{font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:8px}.notice{padding:12px;border:1px solid #66532c;background:#302819;color:#f3d48f;border-radius:11px;font-size:13px;margin-bottom:14px}
-.news-filters{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.news-filters button{padding:7px 11px;font-size:12px}.news-filters button.selected{border-color:var(--green);background:#143c32;color:#9af0ca}.news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.news-item{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0d1929}.news-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}.news-tag{color:var(--green);font-weight:800}.news-item p{margin:5px 0 0;color:var(--muted);font-size:13px}.news-note{font-size:11px;color:var(--muted);margin:13px 0 0}
-.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{font-size:11px;color:var(--muted);text-transform:uppercase}.pitch{background:repeating-linear-gradient(0deg,#14543f 0 45px,#176147 45px 90px);border:3px solid #d5e8dc;border-radius:13px;min-height:320px;padding:15px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;position:relative;overflow:hidden}.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #d5e8dc88}.slot{z-index:1;align-self:center;justify-self:center;text-align:center;background:#0b2031e8;border:1px solid #b9d6f5;border-radius:8px;padding:6px;font-size:10px}.slot b{display:block;color:white}.timeline{max-height:300px;overflow:auto}.event{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:13px}.minute{color:var(--gold);font-weight:900;min-width:34px}.field-label{display:grid;gap:5px;font-size:13px;color:var(--muted)}.checkline{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}.checkline input{width:auto}
-.toast{position:fixed;right:18px;bottom:18px;max-width:min(360px,calc(100vw - 36px));padding:12px 15px;border:1px solid var(--green);background:#102b26;color:#d9ffed;border-radius:12px;box-shadow:0 12px 35px #0008;z-index:30}
-@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}.nav{display:flex;overflow-x:auto;margin:8px 0 0}.nav button{white-space:nowrap;padding:8px 10px}main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){header{padding:12px;align-items:flex-start;flex-direction:column}.rolebox{width:100%;justify-content:space-between}.rolebox select{max-width:65%}main{padding:14px}.grid,.grid.two,.news-list{grid-template-columns:1fr}.topline{flex-direction:column}.pitch{min-height:270px;padding:8px}.slot{font-size:9px;padding:4px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Football League Manager</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--line:#29364b;--text:#f4f7fb;--muted:#aab7ca;--green:#42d392;--red:#ff7777}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#0b1220,#111d2d);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{width:min(920px,100%);margin:auto;padding:28px 16px 60px}.top{display:flex;align-items:center;gap:14px;margin:12px 0 28px}
+    .ball{font-size:34px}.brand{font-weight:850;font-size:clamp(22px,5vw,32px);letter-spacing:-.7px}.sub{color:var(--muted);font-size:14px;margin-top:3px}
+    .panel{background:rgba(21,31,48,.96);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 34px #0003}
+    h2{margin:0 0 14px;font-size:20px} p{color:var(--muted);line-height:1.55}
+    label{display:block;color:var(--muted);font-size:14px;margin:14px 0 6px}
+    input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#0d1726;color:var(--text);font:inherit}
+    button{border:0;border-radius:11px;padding:13px 17px;background:var(--green);color:#082116;font-weight:800;font:inherit;cursor:pointer}
+    button.secondary{background:#29364b;color:var(--text)} button:disabled{opacity:.55;cursor:wait}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}
+    .status{padding:12px 14px;border-radius:10px;background:#0d1726;border:1px solid var(--line);margin-top:14px;color:var(--muted);white-space:pre-wrap}
+    .status.error{border-color:#713b45;color:#ffc1c1}.status.ok{border-color:#276449;color:#a9f2cc}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{padding:16px;border:1px solid var(--line);border-radius:13px;background:#101a29}
+    .stat strong{display:block;font-size:23px;margin-top:5px}.muted{color:var(--muted);font-size:13px}
+    footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+  </style>
 </head>
 <body>
-<header>
-  <div><div class="brand">⚽ FOOTBALL <span>LEAGUE MANAGER</span></div><div class="sub">La tua lega calcistica · prototipo locale</div></div>
-  <div class="rolebox"><span id="roleBadge" class="pill green">Amministratore</span><label class="small" for="roleSelect">Modalità demo</label><select id="roleSelect"><option value="admin">Amministratore</option><option value="coach">Allenatore</option></select></div>
-</header>
-<div class="layout">
-<aside><div class="sub">MENU PRINCIPALE</div><nav class="nav" id="nav">
-<button data-page="home" class="active">⌂ Panoramica</button>
-<button data-page="league">▤ Campionato</button>
-<button data-page="team">♟ La mia squadra</button>
-<button data-page="tactics">⚙ Tattiche</button>
-<button data-page="match">◉ Partita live</button>
-<button data-page="admin" class="admin-only">◆ Amministrazione</button>
-</nav><div style="margin-top:25px" class="sub">STAGIONE DEMO 2026/27<br><span style="color:var(--green)">● Sistema locale</span></div></aside>
-<main>
-<section class="page" id="page-home">
-<div class="topline"><div><h1>Benvenuto nel tuo campionato</h1><p class="muted">Gestisci la tua squadra e segui tutte le attività della lega.</p></div><span class="pill">Stagione 2026/27</span></div>
-<div class="card" style="margin-bottom:14px">
-<div class="row"><div><h2 style="margin-bottom:2px">📰 Notizie del giorno</h2><p class="small muted">Mercato, infermeria, partite e vita della lega.</p></div><button id="publishNews" class="primary admin-only">Crea notizia</button></div>
-<div class="news-filters" id="newsFilters"><button data-filter="Tutte" class="selected">Tutte</button><button data-filter="Mercato">Mercato</button><button data-filter="Infermeria">Infermeria</button><button data-filter="Partite">Partite</button><button data-filter="Community">Community</button></div>
-<div id="newsList" class="news-list"></div><p class="news-note">Privacy: le notizie non mostrano contenuti o dettagli delle chat private. In questa demo non esiste ancora un sistema di chat online.</p>
-</div>
-<div class="grid"><div class="card"><div class="label">Squadre</div><div class="metric" id="teamCount">20</div><p class="muted small">Nel campionato demo</p></div><div class="card"><div class="label">Allenatori assegnati</div><div class="metric" id="coachCount">0</div><p class="muted small">Accesso su invito (demo)</p></div><div class="card"><div class="label">Prossima giornata</div><div class="metric">01</div><p class="muted small">Simulazione disponibile</p></div></div>
-<div class="grid two" style="margin-top:14px"><div class="card"><h2>Classifica</h2><div id="homeStandings"></div></div><div class="card"><h2>Prossime partite</h2><div class="teamrow"><span>Atalanta – Bologna</span><span class="pill">20:45</span></div><div class="teamrow"><span>Inter – Juventus</span><span class="pill">20:45</span></div><p class="small muted">Incontri dimostrativi.</p><button class="primary" data-go="match">Apri partita live</button></div></div>
-</section>
-<section class="page" id="page-league" hidden><div class="topline"><div><h1>Campionato</h1><p class="muted">Classifica e squadre partecipanti.</p></div></div><div class="card"><div id="standings"></div></div><div class="card" style="margin-top:14px"><h2>Squadre partecipanti</h2><div id="teamsList"></div></div></section>
-<section class="page" id="page-team" hidden><div class="topline"><div><h1>La mia squadra</h1><p id="teamSubtitle" class="muted">Rosa assegnata dall'amministratore.</p></div><span class="pill green">Rosa protetta</span></div><div class="notice">In questa demo puoi consultare la rosa. Le modifiche ai giocatori sono riservate all'amministratore.</div><div class="grid two"><div class="card"><h2>Rosa disponibile</h2><label class="field-label">Seleziona squadra<select id="rosterTeamSelect"></select></label><div id="roster"></div></div><div class="card"><h2>Modulo attuale</h2><div class="pitch" id="teamPitch"></div><p class="small muted">Rappresentazione schematica della formazione.</p></div></div></section>
-<section class="page" id="page-tactics" hidden><div class="topline"><div><h1>Centro tattico</h1><p class="muted">Imposta il piano gara della tua squadra.</p></div><button class="primary" id="saveTactics">Salva tattiche</button></div><div class="grid two"><div class="card stack"><label class="field-label">Modulo<select id="formation"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>3-5-2</option></select></label><label class="field-label">Approccio<select id="mentality"><option>Equilibrato</option><option>Offensivo</option><option>Difensivo</option><option>Contropiede</option></select></label><label class="field-label">Pressing<select id="pressing"><option>Medio</option><option>Alto</option><option>Basso</option></select></label><label class="field-label">Linea difensiva<select id="line"><option>Media</option><option>Alta</option><option>Bassa</option></select></label><label class="field-label">Ritmo<select id="tempo"><option>Normale</option><option>Alto</option><option>Basso</option></select></label></div><div class="card stack"><h2>Istruzioni squadra</h2><label class="checkline"><input type="checkbox" id="wide"> Gioca largo</label><label class="checkline"><input type="checkbox" id="counter"> Cerca il contropiede</label><label class="checkline"><input type="checkbox" id="short"> Passaggi corti</label><p class="small muted" id="tacticStatus">Nessuna modifica salvata.</p></div></div></section>
-<section class="page" id="page-match" hidden><div class="topline"><div><h1>Partita live</h1><p class="muted">Simulazione dimostrativa della partita.</p></div><button class="primary" id="startMatch">▶ Avvia simulazione</button></div><div class="card"><div class="row"><div><div class="sub">CASA</div><h2>Atalanta</h2></div><div style="text-align:center"><div class="metric" id="score">0 – 0</div><span class="pill gold" id="minuteLabel">PRONTA</span></div><div style="text-align:right"><div class="sub">TRASFERTA</div><h2>Bologna</h2></div></div><div class="grid" style="margin-top:15px"><div><div class="label">Possesso</div><b id="poss">50% – 50%</b></div><div><div class="label">Tiri</div><b id="shots">0 – 0</b></div><div><div class="label">xG stimati</div><b id="xg">0.00 – 0.00</b></div></div></div><div class="grid two" style="margin-top:14px"><div class="card"><h2>Campo tattico</h2><div class="pitch" id="livePitch"><div class="slot"><b>ATT</b>Milano</div><div class="slot"><b>CC</b>Milano</div><div class="slot"><b>DC</b>Milano</div><div class="slot"><b>DC</b>Torino</div><div class="slot"><b>CC</b>Torino</div><div class="slot"><b>ATT</b>Torino</div></div></div><div class="card"><h2>Cronaca della partita</h2><div class="timeline" id="timeline"><p class="muted">La partita non è ancora iniziata.</p></div></div></div></section>
-<section class="page" id="page-admin" hidden><div class="topline"><div><h1>Amministrazione</h1><p class="muted">Strumenti dimostrativi riservati all'amministratore.</p></div><span class="pill gold">Admin</span></div><div class="notice">Questa demo non ha account reali né permessi protetti da server. Non condividere dati personali o credenziali.</div><div class="grid two"><div class="card stack"><h2>Invita un allenatore</h2><label class="field-label">Nome allenatore<input id="inviteName" placeholder="Es. Marco Rossi"></label><label class="field-label">Email dimostrativa<input id="inviteEmail" type="email" placeholder="allenatore@email.it"></label><label class="field-label">Squadra da assegnare<select id="inviteTeam"></select></label><button class="primary" id="createInvite">Genera invito demo</button><div id="inviteResult" class="small muted" aria-live="polite"></div></div><div class="card stack"><h2>Regole della lega</h2><div class="row"><span>Rose</span><b>Gestite dall'admin</b></div><div class="row"><span>Accesso allenatori</span><b>Su invito</b></div><div class="row"><span>Mercato</span><b>Non ancora attivo</b></div><div class="row"><span>Partite</span><b>Simulazione demo</b></div></div></div><div class="card" style="margin-top:14px"><h2>Gestione rose</h2><p class="small muted">Riepilogo delle rose dimostrative.</p><div id="adminRoster"></div></div></section>
-</main></div>
-<div id="toast" class="toast" role="status" hidden></div>
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const teams=[{"name":"ATALANTA","coach":"Da assegnare","pts":0,"gd":0,"players":[["Carnesecchi","POR",84],["Petrović","POR",81],["Meslier","POR",78],["Scalvini","DIF",83],["Konsa","DIF",82],["Senesi","DIF",80],["Mykolenko","DIF",79],["Tapsoba","DIF",83],["Bijol","DIF",80],["Aké","DIF",82],["Bassey","DIF",79],["Truffert","DIF",78],["McGinn","CEN",82],["Kamada","CEN",79],["Berge","CEN",79],["Sancet","CEN",83],["Ricci","CEN",81],["Hjulmand","CEN",82],["Herrera","CEN",79],["Lo Celso","CEN",80],["Lewis Ferguson","CEN",81],["Gyökeres","ATT",85],["Mateta","ATT",82],["Daka","ATT",78],["Beto","ATT",78],["Tzolis","ATT",81],["Oyarzabal","ATT",84],["Vlahović","ATT",85]]},{"name":"BOLOGNA","coach":"Da assegnare","pts":0,"gd":0,"players":[["Skorupski","POR",81],["Ramsdale","POR",82],["Lunin","POR",82],["Lucumí","DIF",80],["Calafiori","DIF",84],["Todibo","DIF",81],["Pavard","DIF",82],["Hancko","DIF",83],["Estupiñán","DIF",80],["Singo","DIF",80],["Di Lorenzo","DIF",83],["Geertruida","DIF",81],["Orsolini","CEN",84],["Frattesi","CEN",82],["Youssouf Fofana","CEN",81],["Xhaka","CEN",83],["Eze","CEN",85],["Szoboszlai","CEN",85],["Mavididi","CEN",78],["Fagioli","CEN",81],["Olmo","CEN",84],["Lookman","ATT",85],["Marmoush","ATT",84],["F. Torres","ATT",83],["Scamacca","ATT",81],["Kubo","ATT",84],["Zirkzee","ATT",82],["Retegui","ATT",83]]},{"name":"CAGLIARI","coach":"Da assegnare","pts":0,"gd":0,"players":[["Caprile","POR",81],["Kelleher","POR",79],["Trubin","POR",80],["Mina","DIF",79],["Murillo","DIF",79],["Lukeba","DIF",81],["Wijndal","DIF",76],["Kiwior","DIF",79],["Drăgușin","DIF",78],["Oosterwolde","DIF",78],["De Winter","DIF",79],["Hummels","DIF",82],["Ugarte","CEN",79],["Veerman","CEN",80],["Gallagher","CEN",80],["Hamer","CEN",77],["Echeverri","CEN",78],["Puig","CEN",79],["Musah","CEN",78],["Ounahi","CEN",78],["Asllani","CEN",77],["Dovbyk","ATT",80],["Sørloth","ATT",82],["Raspadori","ATT",80],["Højlund","ATT",81],["Garnacho","ATT",82],["Karlsson","ATT",76],["Füllkrug","ATT",82]]},{"name":"COMO","coach":"Da assegnare","pts":0,"gd":0,"players":[["Butez","POR",81],["Henderson","POR",82],["Di Gregorio","POR",83],["Kempf","DIF",79],["Le Normand","DIF",82],["Akanji","DIF",82],["Robertson","DIF",83],["Aït-Nouri","DIF",83],["Chalobah","DIF",80],["Hincapié","DIF",83],["Kabasele","DIF",77],["Bella-Kotchap","DIF",78],["Paz","CEN",84],["Paquetá","CEN",83],["Brandt","CEN",84],["Mainoo","CEN",82],["Zieliński","CEN",82],["Baturina","CEN",81],["Paredes","CEN",80],["Xavi Simons","CEN",84],["João Neves","CEN",85],["Doku","ATT",84],["Mbeumo","ATT",84],["Wissa","ATT",82],["Ekitike","ATT",84],["Kolo Muani","ATT",83],["Adeyemi","ATT",83],["Savinho","ATT",83]]},{"name":"FIORENTINA","coach":"Da assegnare","pts":0,"gd":0,"players":[["De Gea","POR",83],["Suzuki","POR",80],["Jörgensen","POR",79],["Comuzzo","DIF",81],["Gvardiol","DIF",85],["Milenković","DIF",82],["Hato","DIF",81],["Maffeo","DIF",78],["Gila","DIF",82],["Kadıoğlu","DIF",81],["Diakité","DIF",79],["Ndicka","DIF",82],["Mandragora","CEN",80],["Koopmeiners","CEN",83],["Pulisic","CEN",85],["Kessié","CEN",81],["Zubimendi","CEN",85],["K. Thuram","CEN",83],["Palhinha","CEN",82],["Fermín López","CEN",83],["Rabiot","CEN",83],["Dybala","ATT",85],["Raphinha","ATT",86],["Greenwood","ATT",84],["Šeško","ATT",84],["N. Williams","ATT",85],["David","ATT",83],["Gakpo","ATT",84]]},{"name":"FROSINONE","coach":"Da assegnare","pts":0,"gd":0,"players":[["Palmisani","POR",75],["Travers","POR",75],["Livaković","POR",78],["Monterisi","DIF",76],["Akpoguma","DIF",76],["Terzić","DIF",76],["Fayed","DIF",74],["Tchato","DIF",75],["Branthwaite","DIF",80],["Gomez","DIF",78],["Debast","DIF",78],["Machida","DIF",76],["Pobega","CEN",77],["Frendrup","CEN",79],["Bennacer","CEN",78],["Scott","CEN",78],["Stage","CEN",77],["Merino","CEN",81],["Samardžić","CEN",79],["Kökçü","CEN",80],["Lokonga","CEN",76],["Broja","ATT",76],["Wahi","ATT",77],["Orban","ATT",75],["Boadu","ATT",76],["Skov Olsen","ATT",78],["Chukwueze","ATT",79],["Werner","ATT",77]]},{"name":"GENOA","coach":"Da assegnare","pts":0,"gd":0,"players":[["Bijlow","POR",80],["Meret","POR",81],["Trapp","POR",79],["Vásquez","DIF",80],["Østigård","DIF",78],["Lacroix","DIF",81],["Zagadou","DIF",77],["Baku","DIF",79],["Parisi","DIF",79],["Rodon","DIF",78],["Djaló","DIF",78],["Perraud","DIF",78],["Éderson","CEN",83],["Le Fée","CEN",80],["O'Riley","CEN",80],["Baena","CEN",84],["Majer","CEN",81],["Damsgaard","CEN",80],["Souček","CEN",79],["Tielemans","CEN",83],["Gilmour","CEN",79],["En-Nesyri","ATT",82],["Burkardt","ATT",82],["Evan Ferguson","ATT",80],["Cherki","ATT",85],["Conceição","ATT",83],["Zaragoza","ATT",79],["Kalimuendo","ATT",80]]},{"name":"INTER","coach":"Da assegnare","pts":0,"gd":0,"players":[["Sommer","POR",82],["Kepa","POR",80],["Bayındır","POR",77],["Dimarco","DIF",88],["Bisseck","DIF",83],["Stones","DIF",85],["Trippier","DIF",81],["Kim Min-jae","DIF",85],["Pau Torres","DIF",84],["Gutiérrez","DIF",82],["Kerkez","DIF",83],["Saliba","DIF",87],["Barella","CEN",89],["Jones","CEN",84],["Gomes","CEN",82],["Millot","CEN",83],["Veiga","CEN",81],["Mac Allister","CEN",87],["Gündoğan","CEN",83],["Fabián Ruiz","CEN",85],["Pedri","CEN",88],["Lautaro","ATT",91],["Boniface","ATT",84],["Guirassy","ATT",85],["Rashford","ATT",84],["Jutglà","ATT",79],["Salah","ATT",90],["Saka","ATT",89]]},{"name":"JUVENTUS","coach":"Da assegnare","pts":0,"gd":0,"players":[["Vicario","POR",86],["Grabara","POR",81],["Bento","POR",82],["Bremer","DIF",88],["Cucurella","DIF",84],["Mazraoui","DIF",82],["Tah","DIF",85],["Inácio","DIF",84],["Porro","DIF",85],["Schlotterbeck","DIF",84],["Thiaw","DIF",82],["Theate","DIF",82],["Yıldız","CEN",91],["Tonali","CEN",86],["E. Fernández","CEN",86],["B. Guimarães","CEN",87],["Maddison","CEN",85],["Ceballos","CEN",82],["Kamara","CEN",83],["Baleba","CEN",83],["Lavia","CEN",82],["Woltemade","ATT",85],["Openda","ATT",84],["Olise","ATT",85],["Trossard","ATT",84],["Cunha","ATT",84],["Bakayoko","ATT",83],["Gittens","ATT",83]]},{"name":"LAZIO","coach":"Da assegnare","pts":0,"gd":0,"players":[["Mandas","POR",80],["Sánchez","POR",81],["Chevalier","POR",84],["Doekhi","DIF",80],["Šutalo","DIF",80],["Pedraza","DIF",80],["Lindelöf","DIF",79],["L. Hernández","DIF",83],["Dalot","DIF",82],["A. Martínez","DIF",81],["Konaté","DIF",84],["Romero","DIF",84],["Rovella","CEN",83],["Guendouzi","CEN",82],["F. Vieira","CEN",81],["Cook","CEN",78],["Vermeeren","CEN",80],["João Mário","CEN",81],["Bardhi","CEN",79],["Casemiro","CEN",83],["Veiga","CEN",82],["Zaccagni","ATT",84],["Isaksen","ATT",82],["Mikautadze","ATT",83],["Summerville","ATT",82],["Ansu Fati","ATT",81],["Ratkov","ATT",79],["Calvert-Lewin","ATT",80]]},{"name":"LECCE","coach":"Da assegnare","pts":0,"gd":0,"players":[["Falcone","POR",78],["Ortega","POR",78],["Murić","POR",76],["T. Gabriel","DIF",78],["Gaspar","DIF",76],["D. Sánchez","DIF",79],["Danso","DIF",79],["Doig","DIF",77],["Estève","DIF",77],["Çelik","DIF",78],["Wan-Bissaka","DIF",79],["Emerson Royal","DIF",77],["Coulibaly","CEN",76],["Koné","CEN",79],["Florentino","CEN",80],["Král","CEN",77],["Morita","CEN",78],["El Khannouss","CEN",80],["Cajuste","CEN",77],["Anguissa","CEN",80],["Savanier","CEN",78],["Krstović","ATT",81],["Laurienté","ATT",81],["Bowie","ATT",75],["Gnonto","ATT",80],["A. Santos","ATT",79],["Nketiah","ATT",77],["Mudryk","ATT",78]]},{"name":"MILAN","coach":"Da assegnare","pts":0,"gd":0,"players":[["Maignan","POR",88],["Mamardashvili","POR",84],["Courtois","POR",89],["Tomori","DIF",83],["Bastoni","DIF",88],["Araújo","DIF",86],["N. Mendes","DIF",87],["Guéhi","DIF",85],["Rüdiger","DIF",86],["Wesley","DIF",82],["R. Dias","DIF",87],["Cancelo","DIF",85],["Bellingham","CEN",89],["Jashari","CEN",82],["Koné","CEN",84],["Gibbs-White","CEN",84],["Kimmich","CEN",87],["Gavi","CEN",84],["Camavinga","CEN",85],["Tchouaméni","CEN",85],["B. Silva","CEN",87],["Haaland","ATT",92],["Ramos","ATT",85],["Barcola","ATT",86],["Osimhen","ATT",87],["Leão","ATT",88],["Dembélé","ATT",88],["Griezmann","ATT",87]]},{"name":"MONZA","coach":"Da assegnare","pts":0,"gd":0,"players":[["Pizzignacco","POR",75],["Strakosha","POR",77],["Flekken","POR",78],["Ziolkowski","DIF",77],["Izzo","DIF",76],["Mandi","DIF",77],["Zappacosta","DIF",80],["Riad","DIF",78],["Galán","DIF",78],["Ogawa","DIF",75],["Aguerd","DIF",79],["Faes","DIF",77],["Akinsanmiro","CEN",77],["Keita","CEN",78],["Pašalić","CEN",81],["Stach","CEN",79],["Baldanzi","CEN",80],["Toth","CEN",78],["Thorstvedt","CEN",80],["Magassa","CEN",76],["Matić","CEN",77],["Robinson","ATT",74],["Vinícius","ATT",77],["A. Silva","ATT",78],["Akpom","ATT",77],["Tavernier","ATT",80],["Azmoun","ATT",78],["Lukébakio","ATT",81]]},{"name":"NAPOLI","coach":"Da assegnare","pts":0,"gd":0,"players":[["Milinković-Savić","POR",82],["Areola","POR",80],["Alisson","POR",88],["Buongiorno","DIF",85],["Rrahmani","DIF",83],["Koundé","DIF",87],["Upamecano","DIF",86],["Frimpong","DIF",85],["White","DIF",84],["A. Silva","DIF",83],["Grimaldo","DIF",85],["Cubarsí","DIF",84],["De Bruyne","CEN",90],["McTominay","CEN",86],["Lobotka","CEN",85],["Valverde","CEN",89],["B. Fernandes","CEN",88],["Gravenberch","CEN",85],["Vitinha","CEN",86],["Zaïre-Emery","CEN",84],["Palmer","CEN",86],["Lang","ATT",84],["Thuram","ATT",87],["Álvarez","ATT",88],["Nkunku","ATT",84],["João Pedro","ATT",84],["Isak","ATT",87],["Watkins","ATT",84]]},{"name":"PARMA","coach":"Da assegnare","pts":0,"gd":0,"players":[["Stanković","POR",77],["Trafford","POR",78],["Pickford","POR",83],["Troilo","DIF",77],["Britschgi","DIF",76],["Muharemović","DIF",78],["Idzes","DIF",78],["Vitík","DIF",79],["Patterson","DIF",76],["Van de Ven","DIF",83],["Timber","DIF",84],["Badé","DIF",80],["Bernabé","CEN",81],["Fabbian","CEN",79],["Tanaka","CEN",78],["Chukwuemeka","CEN",79],["Goretzka","CEN",84],["Locatelli","CEN",81],["Højbjerg","CEN",81],["Adams","CEN",79],["Stiller","CEN",82],["Touré","ATT",78],["Frigan","ATT",77],["Maldini","ATT",80],["Muniz","ATT",79],["Adli","ATT",80],["B. Johnson","ATT",80],["Gordon","ATT",83]]},{"name":"ROMA","coach":"Da assegnare","pts":0,"gd":0,"players":[["Svilar","POR",83],["Ederson","POR",87],["Kobel","POR",86],["Gabriel","DIF",86],["Marquinhos","DIF",85],["De Ligt","DIF",84],["Davies","DIF",85],["Mendy","DIF",83],["Carvajal","DIF",84],["Clyne","DIF",76],["Aina","DIF",80],["Maatsen","DIF",80],["Rodri","CEN",89],["Wirtz","CEN",88],["Musiala","CEN",89],["Elliott","CEN",81],["Wharton","CEN",80],["Anderson","CEN",82],["André","CEN",80],["Sarr","CEN",80],["Gray","CEN",78],["Soulé","ATT",81],["Messi","ATT",88],["Neymar","ATT",85],["Rodrygo","ATT",87],["Endrick","ATT",80],["Son","ATT",85],["Grealish","ATT",82]]},{"name":"SASSUOLO","coach":"Da assegnare","pts":0,"gd":0,"players":[["Ter Stegen","POR",87],["Szczęsny","POR",84],["Unai Simón","POR",82],["Udogie","DIF",82],["Solet","DIF",79],["Dorgu","DIF",82],["T. Santos","DIF",79],["Yoro","DIF",82],["Huijsen","DIF",83],["Disasi","DIF",78],["Kilman","DIF",78],["Barco","DIF",77],["Gudmundsson","CEN",81],["Verratti","CEN",82],["Barrios","CEN",81],["Prados","CEN",78],["Guerra","CEN",79],["Fornals","CEN",78],["Onana","CEN",82],["Wieffer","CEN",80],["Giménez","ATT",82],["Nusa","ATT",80],["Pinamonti","ATT",78],["Pino","ATT",81],["Abde","ATT",79],["Losada","ATT",77],["Duro","ATT",79],["Malick Fofana","ATT",82]]},{"name":"TORINO","coach":"Da assegnare","pts":0,"gd":0,"players":[["Vandevoordt","POR",78],["E. Martínez","POR",85],["Raya","POR",86],["Bellanova","DIF",81],["Pavlović","DIF",81],["Schuurs","DIF",78],["Miranda","DIF",78],["Alexander-Arnold","DIF",87],["Shaw","DIF",81],["Targett","DIF",76],["Balde","DIF",82],["Emerson","DIF",78],["McKennie","CEN",81],["N. González","CEN",82],["Casadei","CEN",78],["Kroos","CEN",86],["Modric","CEN",86],["Reus","CEN",82],["Isco","CEN",83],["Eriksen","CEN",80],["Parejo","CEN",81],["Malen","ATT",83],["Chiesa","ATT",82],["Lucca","ATT",80],["Sanabria","ATT",77],["Lewandowski","ATT",89],["Benzema","ATT",87],["Müller","ATT",83]]},{"name":"UDINESE","coach":"Da assegnare","pts":0,"gd":0,"players":[["Okoye","POR",78],["Restes","POR",78],["Johnstone","POR",76],["Eraković","DIF",78],["Netz","DIF",78],["Wiley","DIF",76],["Zanoli","DIF",77],["Ebosele","DIF",76],["Kristensen","DIF",77],["Carlos","DIF",78],["Söyüncü","DIF",77],["Dier","DIF",77],["Alcaraz","CEN",79],["Soumaré","CEN",79],["Belahyane","CEN",78],["Lovrić","CEN",77],["Miretti","CEN",78],["Phillips","CEN",76],["Van de Beek","CEN",76],["Lemina","CEN",77],["Garner","CEN",77],["Sinisterra","ATT",79],["Lindstrøm","ATT",78],["Colombo","ATT",77],["Brenner","ATT",76],["Wilson","ATT",77],["Ings","ATT",75],["Adams","ATT",76]]},{"name":"VENEZIA","coach":"Da assegnare","pts":0,"gd":0,"players":[["Turati","POR",76],["Seimen","POR",75],["Neto","POR",76],["Okoli","DIF",77],["Coppola","DIF",76],["Luperto","DIF",77],["Pirola","DIF",76],["Sildillia","DIF",76],["Zortea","DIF",77],["Circati","DIF",75],["Haps","DIF",74],["Vertonghen","DIF",76],["Alderweireld","DIF",76],["Nicolussi","CEN",77],["Bove","CEN",78],["Tessmann","CEN",77],["Reyna","CEN",78],["Castrovilli","CEN",76],["Busio","CEN",76],["Henderson","CEN",77],["Witsel","CEN",77],["Colpani","ATT",78],["Mosquera","ATT",76],["Man","ATT",79],["Almqvist","ATT",76],["Gyasi","ATT",75],["Pohjanpalo","ATT",78],["Antonio","ATT",76]]}];
-let role="admin",assigned=0,activeNewsFilter="Tutte",running=false,matchTimer=null,minute=0,score=[0,0],shots=[0,0],xg=[0,0],events=[];
-const news=[
-{category:"Mercato",title:"La lega si prepara alla prossima finestra",body:"I club stanno pianificando come rinforzare le proprie rose. Le trattative restano private fino agli annunci ufficiali.",date:"Oggi"},
-{category:"Infermeria",title:"Aggiornamento sulle condizioni",body:"Gli staff monitorano la condizione dei calciatori in vista dei prossimi impegni.",date:"Oggi"},
-{category:"Partite",title:"La prossima giornata si avvicina",body:"Gli allenatori preparano le formazioni per il prossimo turno di campionato.",date:"Oggi"},
-{category:"Community",title:"La lega è in movimento",body:"La community è attiva tra preparazione delle partite e pianificazione della stagione.",date:"Oggi"}
-];
-function toast(message){const el=$("toast");el.textContent=message;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,2600)}
-function showPage(page){
- if(page==="admin"&&role!=="admin"){toast("Questa sezione è riservata all'amministratore.");page="home"}
- document.querySelectorAll(".page").forEach(s=>s.hidden=true);
- const target=$("page-"+page);if(!target){toast("Pagina non disponibile.");return}
- target.hidden=false;
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function renderRole(){
- const admin=role==="admin";$("roleBadge").textContent=admin?"Amministratore":"Allenatore";
- document.querySelectorAll(".admin-only").forEach(el=>el.hidden=!admin);
- if(!admin&&$("page-admin").hidden===false)showPage("home");
- $("teamSubtitle").textContent="Consulta le rose delle 20 squadre · Dati gestiti dall'amministratore.";
- renderAll();renderNews();
-}
-function renderStandings(target){
- const sorted=[...teams].sort((a,b)=>b.pts-a.pts||b.gd-a.gd);
- $(target).innerHTML='<table class="table"><thead><tr><th>#</th><th>Squadra</th><th>PT</th><th>DG</th></tr></thead><tbody>'+sorted.map((t,i)=>`<tr><td>${i+1}</td><td>${t.name}</td><td>${t.pts}</td><td>${t.gd>0?"+":""}${t.gd}</td></tr>`).join("")+'</tbody></table>';
-}
-function renderAll(){
- renderStandings("standings");renderStandings("homeStandings");
- $("teamCount").textContent=teams.length;$("coachCount").textContent=teams.filter(t=>t.coach!=="Da assegnare").length;
- $("teamsList").innerHTML=teams.map(t=>`<div class="teamrow"><b>${t.name}</b><span class="muted small">Allenatore: ${t.coach}</span></div>`).join("");
- renderRoster();
- $("adminRoster").innerHTML=teams.map(t=>`<div class="teamrow"><b>${t.name}</b><span>${t.players.length} giocatori</span><span class="pill">Rosa demo</span></div>`).join("");
- $("inviteTeam").innerHTML=teams.map(t=>`<option>${t.name}</option>`).join("");
-  const rosterSelect=$("rosterTeamSelect");if(rosterSelect){rosterSelect.innerHTML=teams.map((t,i)=>`<option value="${i}">${t.name}</option>`).join("");rosterSelect.value=String(assigned);}
- renderPitch();
-}
-function renderRoster(){
-  const select=$("rosterTeamSelect");
-  const index=select?Number(select.value):assigned;
-  const team=teams[index]||teams[assigned];
-  $("roster").innerHTML=["POR","DIF","CEN","ATT"].map(pos=>{
-    const players=team.players.filter(p=>p[1]===pos);
-    return `<h3>${({POR:"Portieri",DIF:"Difensori",CEN:"Centrocampisti",ATT:"Attaccanti"})[pos]} (${players.length})</h3>`+
-      players.map(p=>`<div class="playerrow"><span><b>${p[0]}</b><br><span class="muted small">${p[1]}</span></span><b>${p[2]}</b></div>`).join("");
-  }).join("");
-}
-function renderPitch(){
- const players=teams[assigned].players;
- $("teamPitch").innerHTML=[0,1,2,3,4,5,6,7,8].map(i=>{const p=players[i];return `<div class="slot"><b>${p[1]}</b>${p[0]}</div>`}).join("");
-}
-function renderNews(){
- const visible=news.filter(n=>activeNewsFilter==="Tutte"||n.category===activeNewsFilter);
- $("newsList").innerHTML=visible.map(n=>`<article class="news-item"><div class="news-meta"><span class="news-tag">${n.category}</span><span>${n.date}</span></div><h3>${n.title}</h3><p>${n.body}</p></article>`).join("")||'<p class="muted">Nessuna notizia in questa categoria.</p>';
-}
-function publishNews(){
- if(role!=="admin"){toast("Solo l'amministratore può pubblicare notizie.");return}
- const options=[
- {category:"Community",title:"Attività in aumento nella lega",body:"Gli allenatori stanno preparando le prossime mosse. Le conversazioni private restano riservate."},
- {category:"Mercato",title:"Si avvicina la finestra di mercato",body:"I club valutano le strategie per la prossima sessione. I dettagli delle trattative restano riservati."},
- {category:"Partite",title:"Settimana di preparazione",body:"Le squadre lavorano in vista dei prossimi incontri."}
- ];
- const item=options[Math.floor(Math.random()*options.length)];news.unshift({...item,date:"Adesso"});activeNewsFilter="Tutte";
- document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.filter==="Tutte"));
- renderNews();toast("Notizia generica pubblicata.");
-}
-function saveTactics(){
- const data={formation:$("formation").value,mentality:$("mentality").value,pressing:$("pressing").value,line:$("line").value,tempo:$("tempo").value,wide:$("wide").checked,counter:$("counter").checked,short:$("short").checked};
- try{localStorage.setItem("flm_tactics",JSON.stringify(data));$("tacticStatus").textContent=`Salvato: ${data.formation} · ${data.mentality} · pressing ${data.pressing}`;toast("Tattiche salvate su questo dispositivo.");}
- catch(e){$("tacticStatus").textContent="Impossibile salvare in questo browser.";toast("Salvataggio non disponibile nel browser.");}
-}
-function loadTactics(){
- try{const d=JSON.parse(localStorage.getItem("flm_tactics")||"null");if(!d)return;
- ["formation","mentality","pressing","line","tempo"].forEach(k=>{if(d[k])$(k).value=d[k]});
- ["wide","counter","short"].forEach(k=>$(k).checked=!!d[k]);
- $("tacticStatus").textContent="Ultime tattiche salvate caricate.";
- }catch(e){console.warn("Preferenze tattiche non leggibili",e)}
-}
-function createInvite(){
- if(role!=="admin")return;
- const name=$("inviteName").value.trim(),email=$("inviteEmail").value.trim(),teamName=$("inviteTeam").value;
- if(!name||!email||!email.includes("@")){$("inviteResult").textContent="Inserisci un nome e un indirizzo email valido.";return}
- const team=teams.find(t=>t.name===teamName);if(!team)return;
- team.coach=name;const code="FLM-"+Math.random().toString(36).slice(2,7).toUpperCase();
- $("inviteResult").textContent=`Invito dimostrativo creato per ${name} (${teamName}). Codice: ${code}. Nessuna email è stata inviata.`;
- renderAll();toast("Invito demo creato.");
-}
-const samples=[
-["Atalanta costruisce da dietro e mantiene il possesso.",0],["Bologna recupera palla a centrocampo.",1],["Buona combinazione sulla fascia: cross respinto.",0],["Conclusione dal limite: il portiere blocca.",1],["Grande occasione con un tiro di prima!",0],["Ripartenza veloce, ma il passaggio è impreciso.",1],["Calcio d'angolo per Milano FC.",0],["Torino trova spazio tra le linee e calcia.",1]
-];
-function addEvent(m,txt){events.unshift({m,txt});$("timeline").innerHTML=events.map(e=>`<div class="event"><span class="minute">${e.m}'</span><span>${e.txt}</span></div>`).join("")}
-function resetMatch(){running=false;if(matchTimer)clearInterval(matchTimer);matchTimer=null;$("startMatch").disabled=false;$("minuteLabel").textContent="PRONTA";$("score").textContent="0 – 0";$("shots").textContent="0 – 0";$("xg").textContent="0.00 – 0.00";$("poss").textContent="50% – 50%";$("timeline").innerHTML='<p class="muted">La partita non è ancora iniziata.</p>'}
-function startMatch(){
- if(running)return;running=true;minute=0;score=[0,0];shots=[0,0];xg=[0,0];events=[];
- $("timeline").innerHTML="";$("startMatch").disabled=true;$("minuteLabel").textContent="LIVE";$("score").textContent="0 – 0";addEvent(0,"Fischio d'inizio! La partita è cominciata.");
- matchTimer=setInterval(()=>{
-  minute=Math.min(90,minute+Math.floor(Math.random()*4)+2);
-  const [txt,side]=samples[Math.floor(Math.random()*samples.length)];
-  if(Math.random()<.48){shots[side]++;xg[side]+=Math.random()*.32;if(Math.random()<.13){score[side]++;addEvent(minute,"⚽ GOL! "+(side===0?"Atalanta":"Bologna")+". "+txt)}else addEvent(minute,txt)}else addEvent(minute,txt);
-  $("score").textContent=score[0]+" – "+score[1];$("minuteLabel").textContent=minute+"'";$("shots").textContent=shots[0]+" – "+shots[1];$("xg").textContent=xg[0].toFixed(2)+" – "+xg[1].toFixed(2);
-  const possession=Math.floor(43+Math.random()*15);$("poss").textContent=possession+"% – "+(100-possession)+"%";
-  if(minute>=90){clearInterval(matchTimer);matchTimer=null;running=false;$("startMatch").disabled=false;$("minuteLabel").textContent="FINALE";addEvent(90,"Fischio finale. Simulazione completata.");}
- },650);
-}
-$("rosterTeamSelect").addEventListener("change",renderRoster);
-$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)showPage(b.dataset.page)});
-$("roleSelect").addEventListener("change",e=>{role=e.target.value;renderRole();if(role==="coach")showPage("home")});
-$("newsFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;activeNewsFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("selected",x===b));renderNews()});
-$("publishNews").addEventListener("click",publishNews);$("saveTactics").addEventListener("click",saveTactics);$("createInvite").addEventListener("click",createInvite);$("startMatch").addEventListener("click",startMatch);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showPage(b.dataset.go)});
-renderAll();renderNews();loadTactics();
-</script>
+  <main class="wrap">
+    <header class="top">
+      <div class="ball">⚽</div>
+      <div><div class="brand">FOOTBALL LEAGUE MANAGER</div><div class="sub">La tua community calcistica manageriale</div></div>
+    </header>
+
+    <section class="panel" id="setupNotice">
+      <h2>Configurazione necessaria</h2>
+      <p>Questa versione contiene il collegamento al login Supabase. Prima di usarla, il proprietario del progetto deve inserire nel codice la Project URL e la Publishable key del proprio progetto. Non inserire mai una Secret key o una password nel sito.</p>
+      <p class="muted">Dopo la configurazione, gli allenatori potranno accedere con account creati/invitati dall'amministratore. La registrazione pubblica non è prevista in questa pagina.</p>
+    </section>
+
+    <section class="panel" id="loginPanel">
+      <h2>Accedi</h2>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="La tua email">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="La tua password">
+        <div class="actions"><button id="loginButton" type="submit">Accedi</button></div>
+      </form>
+      <div id="loginStatus" class="status" role="status">Inserisci le credenziali del tuo account.</div>
+    </section>
+
+    <section class="panel hidden" id="dashboard">
+      <h2 id="welcome">Area personale</h2>
+      <p id="roleText"></p>
+      <div class="grid">
+        <div class="stat"><span class="muted">Squadre nel database</span><strong id="teamsCount">—</strong></div>
+        <div class="stat"><span class="muted">Giocatori nel database</span><strong id="playersCount">—</strong></div>
+        <div class="stat"><span class="muted">Ruolo account</span><strong id="roleValue">—</strong></div>
+      </div>
+      <div class="status" id="dataStatus">Caricamento dei dati…</div>
+      <div class="actions"><button class="secondary" id="logoutButton" type="button">Esci</button></div>
+    </section>
+
+    <footer>Football League Manager · Accesso protetto tramite Supabase</footer>
+  </main>
+
+  <!-- Supabase URL e Publishable key: inserire i propri valori nelle due costanti sotto. -->
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://hnoanptidhlrwxgzsaie.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pzBGiI2k0trIwG9JA8JUaw_TnvXhehX';
+
+    const $ = (id) => document.getElementById(id);
+    const setupNotice = $('setupNotice');
+    const loginPanel = $('loginPanel');
+    const dashboard = $('dashboard');
+    const loginStatus = $('loginStatus');
+    let supabase = null;
+
+    function showStatus(el, message, type='') {
+      el.textContent = message;
+      el.className = 'status' + (type ? ' ' + type : '');
+    }
+
+    const configured = SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('INSERISCI_') &&
+      SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+
+    if (!configured) {
+      showStatus(loginStatus, 'Il sito non è ancora collegato: mancano Project URL e Publishable key nel file index.html.', 'error');
+    } else {
+      setupNotice.classList.add('hidden');
+      supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      restoreSession();
+    }
+
+    $('loginForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!supabase) return;
+      const button = $('loginButton');
+      button.disabled = true;
+      showStatus(loginStatus, 'Accesso in corso…');
+      const { error } = await supabase.auth.signInWithPassword({
+        email: $('email').value.trim(),
+        password: $('password').value
+      });
+      button.disabled = false;
+      if (error) {
+        showStatus(loginStatus, 'Accesso non riuscito: ' + error.message, 'error');
+        return;
+      }
+      $('password').value = '';
+      await loadDashboard();
+    });
+
+    $('logoutButton').addEventListener('click', async () => {
+      if (!supabase) return;
+      const { error } = await supabase.auth.signOut();
+      if (error) showStatus($('dataStatus'), error.message, 'error');
+      dashboard.classList.add('hidden');
+      loginPanel.classList.remove('hidden');
+      showStatus(loginStatus, 'Sei uscito dal tuo account.', 'ok');
+    });
+
+    async function restoreSession() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) await loadDashboard();
+    }
+
+    async function loadDashboard() {
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) {
+        showStatus(loginStatus, 'Sessione non valida. Accedi di nuovo.', 'error');
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles').select('display_name, role, team_id').eq('id', user.id).single();
+
+      if (profileError || !profile) {
+        showStatus(loginStatus, 'Account autenticato, ma non è stato possibile leggere il profilo. Controlla le policy RLS della tabella profiles.', 'error');
+        return;
+      }
+
+      loginPanel.classList.add('hidden');
+      setupNotice.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      $('welcome').textContent = 'Benvenuto' + (profile.display_name ? ', ' + profile.display_name : '') + '!';
+      $('roleText').textContent = profile.role === 'admin'
+        ? 'Sei entrato nell’area amministratore.'
+        : 'Sei entrato nell’area allenatore.';
+      $('roleValue').textContent = profile.role === 'admin' ? 'ADMIN' : 'ALLENATORE';
+
+      const [teamsResult, playersResult] = await Promise.all([
+        supabase.from('teams').select('id', { count: 'exact', head: true }),
+        supabase.from('players').select('id', { count: 'exact', head: true })
+      ]);
+
+      $('teamsCount').textContent = teamsResult.error ? '—' : String(teamsResult.count ?? 0);
+      $('playersCount').textContent = playersResult.error ? '—' : String(playersResult.count ?? 0);
+
+      const errors = [teamsResult.error, playersResult.error].filter(Boolean).map(e => e.message);
+      showStatus($('dataStatus'),
+        errors.length ? 'Login riuscito. Alcuni dati non sono leggibili: ' + errors.join(' · ')
+                      : 'Login riuscito. Connessione al database attiva.',
+        errors.length ? 'error' : 'ok');
+    }
+  </script>
 </body>
 </html>
